@@ -39,15 +39,37 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700&family=Barlow+Semi+Condensed:wght@500;600;700&display=swap" rel="stylesheet" />
-  <script type="module" crossorigin src="/cnc-controller/assets/main-CLt387B6.js"></script>
-  <link rel="modulepreload" crossorigin href="/cnc-controller/assets/rolldown-runtime-WkwZ5CU-.js">
-  <link rel="stylesheet" crossorigin href="/cnc-controller/assets/main-C7V96ng8.css">
-</head>
-<body>
+  <style>#appLoader{z-index:9999;color:#dfe4e8;letter-spacing:.02em;background:radial-gradient(#252b31 0%,#1e2328 60%,#171b1f 100%);place-content:center;justify-items:center;gap:18px;font:700 20px/1 Barlow Semi Condensed,Barlow,system-ui,sans-serif;transition:opacity .35s,visibility .35s;display:grid;position:fixed;inset:0}#appLoader.done{opacity:0;visibility:hidden}#appLoader svg{width:180px;height:90px;overflow:visible}#appLoader .ldr-spindle{animation:2s cubic-bezier(.45,0,.55,1) infinite ldr-move}#appLoader .ldr-groove{transform-origin:20px 0;animation:2s cubic-bezier(.45,0,.55,1) infinite ldr-cut}#appLoader .ldr-bit{transform-origin:16px 52px;animation:.12s linear infinite ldr-spin}#appLoader .ldr-chip{fill:#ffb020;opacity:0;animation:.5s ease-out infinite ldr-chip}#appLoader .ldr-chip:nth-child(2){animation-delay:.17s}#appLoader .ldr-chip:nth-child(3){animation-delay:.34s}#appLoader .ldr-bar{background:#2e353c;border-radius:2px;width:140px;height:3px;overflow:hidden}#appLoader .ldr-bar:after{content:"";background:#ffb020;width:40%;height:100%;animation:1.2s ease-in-out infinite ldr-bar;display:block;box-shadow:0 0 8px #ffb020}@keyframes ldr-move{0%{transform:translateY(-6px)}8%{transform:translate(0)}82%{transform:translate(120px)}90%{transform:translate(120px,-6px)}to{transform:translateY(-6px)}}@keyframes ldr-cut{0%,8%{opacity:1;transform:scaleX(0)}82%{opacity:1;transform:scaleX(1)}to{opacity:0;transform:scaleX(1)}}@keyframes ldr-spin{50%{transform:scaleX(.35)}}@keyframes ldr-chip{0%{opacity:1;transform:translate(0)}to{opacity:0;transform:translate(-10px,-12px)}}@keyframes ldr-bar{0%{transform:translate(-100%)}to{transform:translate(250%)}}@media (prefers-reduced-motion:reduce){#appLoader *{animation-duration:0s!important;animation-iteration-count:1!important}}</style>
   <noscript>
     <h1>Router Studio — Online-CNC-Entwurf, CAM und GRBL-Steuerung</h1>
     <p>Router Studio ist eine kostenlose CNC-Software im Browser. Sie entwirft Formen und Text, fräst V-Carvings und Inlays und erzeugt G-Code für 3D-Fräsen aus Modellen (STL, OBJ, 3MF) und Fotos, Ausschnitte und Taschen aus DXF-/SVG-Zeichnungen sowie Platinenfräsen aus Gerber-Dateien; sie simuliert den Job in 3D und sendet ihn an Ihre GRBL-Maschine.</p>
     <p>Bitte JavaScript aktivieren. Für die Maschinenverbindung wird Chrome oder Edge benötigt. <a href="guide.html">Anleitung</a></p>
+  </noscript>
+  <script type="module" crossorigin src="/cnc-controller/assets/main-BHIKDlhf.js"></script>
+  <link rel="modulepreload" crossorigin href="/cnc-controller/assets/rolldown-runtime-WkwZ5CU-.js">
+  <link rel="stylesheet" crossorigin href="/cnc-controller/assets/main-CE_3dsHD.css">
+</head>
+<body>
+  <div id="appLoader" role="status" aria-label="Router Studio">
+    <svg viewBox="0 0 160 80" aria-hidden="true">
+      <rect x="6" y="54" width="148" height="16" rx="2" fill="#2e353c" />
+      <rect x="6" y="54" width="148" height="2" fill="#374049" />
+      <rect class="ldr-groove" x="20" y="54" width="120" height="3" fill="#ffb020" />
+      <g class="ldr-spindle">
+        <rect x="9" y="8" width="14" height="22" rx="2" fill="#c3c9cf" />
+        <rect x="9" y="14" width="14" height="2" fill="#8e979f" />
+        <path d="M11 30h10l-2 8h-6z" fill="#8e979f" />
+        <path class="ldr-bit" d="M15 38h2v12l-1 4-1-4z" fill="#ffb020" />
+        <g transform="translate(14 53)"><circle class="ldr-chip" r="1.2" /><circle class="ldr-chip" r="1" /><circle class="ldr-chip" r="1.4" /></g>
+      </g>
+    </svg>
+    <span>Router Studio</span>
+    <div class="ldr-bar"></div>
+  </div>
+  <noscript>
+    <h1>Router Studio — online CNC tasarım, CAM ve GRBL kontrol programı</h1>
+    <p>Router Studio tarayıcıda çalışan ücretsiz bir CNC programıdır. Şekil ve metin tasarlar, V oyma ve kakma yapar, 3D modellerden (STL, OBJ, 3MF) ve fotoğraflardan 3D oyma, DXF/SVG çizimlerden kesim ve cep, Gerber dosyalarından PCB kazıma için G-code üretir, işi 3D simüle eder ve GRBL makinenize doğrudan gönderir.</p>
+    <p>Kullanmak için JavaScript'i açın. Makine bağlantısı için Chrome veya Edge gerekir. <a href="guide.html">Kullanım rehberi</a></p>
   </noscript>
   <header class="top">
     <div class="brand">
@@ -203,6 +225,7 @@
     </section>
 
     <aside class="panel">
+      <div id="panelResize" class="panel-resize" role="separator" aria-orientation="vertical" aria-label="Panel genişliği" title="Sürükleyerek panel genişliğini ayarlayın (çift tık: varsayılan)" tabindex="0"></div>
       <div class="strip">
         <button type="button" class="strip-btn" data-pop="popMaterial"><small>Malzeme</small><b id="stripMat"></b><span id="stripMatSub"></span></button>
         <button type="button" class="strip-btn" data-pop="popZero"><small>İş sıfırı</small><b id="stripZero"></b></button>
@@ -475,158 +498,165 @@
       </div>
 
       <div class="tab" id="tab-machine" hidden>
-        <section class="card step">
-          <div class="card-head">
-            <h3><i class="num">1</i>Bağlan</h3>
-            <span id="grblState" class="state">—</span>
-          </div>
-          <div class="btn-row">
+        <section class="card st-bar">
+          <span id="grblState" class="state">Bağlı değil</span>
+          <div class="st-conn">
             <select id="baud" aria-label="Baud hızı"><option>115200</option><option>250000</option><option>57600</option><option>9600</option></select>
             <button id="btnConnect" class="btn primary">Bağlan</button>
+            <button id="btnPickPort" class="btn small ghost" title="Başka bir USB seri port seç">Port seç</button>
+            <label class="chk" title="Sayfa açılınca ve USB kablosu takılınca izinli portları tarar, GRBL yanıt verene bağlanır."><input type="checkbox" id="autoConn" /> Otomatik bağlan</label>
           </div>
-          <div class="btn-row">
+          <div class="st-actions">
             <button id="btnUnlock" class="btn small" disabled>Kilidi aç ($X)</button>
             <button id="btnHome" class="btn small" disabled>Eve git ($H)</button>
             <button id="btnReset" class="btn small danger" disabled>Sıfırla</button>
           </div>
           <p id="serialHint" class="hint"></p>
-          <details class="more">
-            <summary>Makine profili: <b id="mcName"></b></summary>
-            <div class="btn-row">
-              <select id="mcProfile" aria-label="Makine profili"></select>
-              <button id="mcAdd" class="btn small">Farklı kaydet</button>
-              <button id="mcDel" class="btn small danger">Sil</button>
-            </div>
-            <div class="row3">
-              <label>Alan X <span class="unit"><input id="mcX" type="number" step="10" min="10" /> mm</span></label>
-              <label>Alan Y <span class="unit"><input id="mcY" type="number" step="10" min="10" /> mm</span></label>
-              <label>Z stroku <span class="unit"><input id="mcZ" type="number" step="5" min="5" /> mm</span></label>
-            </div>
-            <label>İş sonunda park
-              <select id="mcPark">
-                <option value="origin">Başlangıç noktasında (X0 Y0)</option>
-                <option value="back">Malzemenin arkasında (tabla boşalır)</option>
-              </select>
-            </label>
-            <p class="hint">Alan, kesimin makineye sığıp sığmadığını kontrol etmek için kullanılır. Park ayarı yalnızca son işe uygulanır; aradaki işler uç değişimi için X0 Y0'da bekler.</p>
-          </details>
         </section>
 
-        <section class="card step machine-ctl" id="zeroCard">
-          <div class="card-head">
-            <h3><i class="num">2</i>Sıfır noktasını ayarla</h3>
-          </div>
-          <p class="zero-at">Başlangıç noktası: <b id="zeroLabel"></b> (<a href="#" id="zeroChange" role="button">değiştir</a>)</p>
-          <p class="hint">Tuvaldeki kırmızı/yeşil eksen işareti bu noktayı gösterir.</p>
-          <div class="dro">
-            <div><span>X</span><b id="droX">0.000</b></div>
-            <div><span>Y</span><b id="droY">0.000</b></div>
-            <div><span>Z</span><b id="droZ">0.000</b></div>
-          </div>
-          <div class="jog">
-            <div class="pad">
-              <span></span><button data-jog="Y+" disabled>Y+</button><span></span>
-              <button data-jog="X-" disabled>X−</button><span class="pad-mid">XY</span><button data-jog="X+" disabled>X+</button>
-              <span></span><button data-jog="Y-" disabled>Y−</button><span></span>
-            </div>
-            <div class="zpad">
-              <button data-jog="Z+" disabled>Z+</button>
-              <button data-jog="Z-" disabled>Z−</button>
-            </div>
-          </div>
-          <div class="row2">
-            <label>Adım
-              <select id="jogStep"><option>0.01</option><option>0.05</option><option>0.1</option><option selected>1</option><option>5</option><option>10</option><option>50</option></select>
-            </label>
-            <label>Hız <span class="unit"><input id="jogFeed" type="number" value="800" step="50" /> mm/dk</span></label>
-          </div>
-          <p class="hint">Klavye: ok tuşları X/Y, Page Up/Down Z.</p>
-          <ol class="zero-steps">
-            <li>
-              <span>Ucu malzemede bu noktanın üstüne sürün.</span>
-              <button id="btnSetXY" class="btn small" disabled>XY sıfırını burada ayarla</button>
-              <em id="zeroXY" class="zero-flag">Ayarlanmadı</em>
-            </li>
-            <li>
-              <span>Z'yi yavaşça indirin (0.05 / 0.01 adım). Ucun altına bir kâğıt koyun; kâğıt hafifçe sıkışınca durun.</span>
-              <button id="btnSetZ" class="btn small" disabled>Z sıfırını burada ayarla</button>
-              <em id="zeroZ" class="zero-flag">Ayarlanmadı</em>
-            </li>
-            <li>
-              <span>Kontrol: uç güvenli yükseklikte tasarımın çevresini gezsin.</span>
-              <button id="btnFrame" class="btn small" disabled>Çerçeveyi gez</button>
-            </li>
-          </ol>
-          <label class="chk"><input type="checkbox" id="paperComp" /> Kâğıt kalınlığını düş (0.1 mm)</label>
-          <details class="more">
-            <summary>Z probu ve yüzey tarama</summary>
-            <p class="hint">Timsah klipsi uca, diğer ucu bakır plakete bağlayın. Probe pini Arduino'da A5.</p>
-            <div class="row2">
-              <label>Plaka kalınlığı <span class="unit"><input id="probePlate" type="number" value="0" step="0.1" /> mm</span></label>
-              <label>Prob hızı <span class="unit"><input id="probeFeed" type="number" value="60" step="10" /> mm/dk</span></label>
-            </div>
-            <button id="btnProbe" class="btn small" disabled>Z probla</button>
-            <h4>Yüzey haritası (auto-level)</h4>
-            <div class="row2">
-              <label>X nokta <input id="alNx" type="number" value="4" min="2" max="20" /></label>
-              <label>Y nokta <input id="alNy" type="number" value="3" min="2" max="20" /></label>
-            </div>
-            <div class="btn-row">
-              <button id="btnAutolevel" class="btn small" disabled>Yüzeyi tara</button>
-              <label class="chk"><input type="checkbox" id="alApply" disabled /> Kesimde uygula</label>
-            </div>
-            <p id="alInfo" class="hint"></p>
-          </details>
-          <details class="more">
-            <summary>Diğer kontroller</summary>
-            <div class="btn-row">
-              <button class="btn small" data-zero="X" disabled>Yalnız X=0</button>
-              <button class="btn small" data-zero="Y" disabled>Yalnız Y=0</button>
-              <button class="btn small" data-zero="Z" disabled>Yalnız Z=0</button>
-            </div>
-            <div class="btn-row">
-              <button id="btnGoZero" class="btn small" disabled>XY sıfıra git</button>
-              <button id="btnSpindleOn" class="btn small" disabled>Mil aç</button>
-              <button id="btnSpindleOff" class="btn small" disabled>Mil kapat</button>
-            </div>
-          </details>
-        </section>
+        <div class="st-grid">
+          <div class="st-col">
+            <section class="card machine-ctl" id="jogCard">
+              <div class="dro">
+                <div><span>X</span><b id="droX">0.000</b><small id="mposX"></small><button class="btn tiny" data-zero="X" disabled>X0</button></div>
+                <div><span>Y</span><b id="droY">0.000</b><small id="mposY"></small><button class="btn tiny" data-zero="Y" disabled>Y0</button></div>
+                <div><span>Z</span><b id="droZ">0.000</b><small id="mposZ"></small><button class="btn tiny" data-zero="Z" disabled>Z0</button></div>
+              </div>
+              <div class="jog">
+                <div class="pad">
+                  <span></span><button data-jog="Y+" disabled>Y+</button><span></span>
+                  <button data-jog="X-" disabled>X−</button><span class="pad-mid">XY</span><button data-jog="X+" disabled>X+</button>
+                  <span></span><button data-jog="Y-" disabled>Y−</button><span></span>
+                </div>
+                <div class="zpad">
+                  <button data-jog="Z+" disabled>Z+</button>
+                  <button data-jog="Z-" disabled>Z−</button>
+                </div>
+              </div>
+              <div class="st-label">Adım (mm)</div>
+              <div class="seg" id="jogSteps">
+                <button data-step="0.01">0.01</button><button data-step="0.05">0.05</button><button data-step="0.1">0.1</button><button data-step="1" class="on">1</button><button data-step="5">5</button><button data-step="10">10</button><button data-step="50">50</button>
+              </div>
+              <label>Hız <span class="unit"><input id="jogFeed" type="number" value="800" step="50" /> mm/dk</span></label>
+              <p class="hint">Klavye: ok tuşları X/Y, Page Up/Down Z.</p>
+              <div class="btn-row">
+                <button id="btnGoZero" class="btn small" disabled>XY sıfıra git</button>
+                <button id="btnSpindleOn" class="btn small" disabled>Mil aç</button>
+                <button id="btnSpindleOff" class="btn small" disabled>Mil kapat</button>
+              </div>
+            </section>
 
-        <section class="card step" id="jobsCard">
-          <div class="card-head">
-            <h3><i class="num">3</i>Kes</h3>
+            <section class="card st-console">
+              <div class="card-head"><h3>Konsol</h3>
+                <div class="quick">
+                  <button class="btn tiny" data-cmd="$$" title="Ayarlar">$$</button>
+                  <button class="btn tiny" data-cmd="$#" title="Koordinat sistemleri">$#</button>
+                  <button class="btn tiny" data-cmd="$G" title="Modal durum">$G</button>
+                  <button class="btn tiny" data-cmd="$I" title="Sürüm">$I</button>
+                </div>
+              </div>
+              <pre id="console" class="console"></pre>
+              <form id="consoleForm" class="btn-row">
+                <input id="consoleInput" placeholder="G-code veya $ komutu" autocomplete="off" />
+                <button class="btn small">Gönder</button>
+              </form>
+            </section>
           </div>
-          <p class="hint">Her uç ayrı bir iştir. İşleri sırayla başlatın; kesimden önce kontrol listesi, işler arasında uç değişimi rehberi açılır.</p>
-          <ol id="jobList" class="jobs"></ol>
-          <div id="jobRun" class="job-run" hidden>
-            <div class="progress"><i id="jobBar"></i></div>
-            <p id="jobText" class="hint"></p>
-            <div class="btn-row">
-              <button id="btnPause" class="btn small hold">Duraklat</button>
-              <button id="btnResume" class="btn small go">Devam</button>
-              <button id="btnStop" class="btn small stop">Durdur</button>
-            </div>
-            <div class="ovr">
-              <span>Besleme <b id="ovFeed">100%</b></span>
-              <button class="btn tiny" data-ov="feed:down" aria-label="Beslemeyi %10 azalt">−10</button>
-              <button class="btn tiny" data-ov="feed:reset">100</button>
-              <button class="btn tiny" data-ov="feed:up" aria-label="Beslemeyi %10 artır">+10</button>
-              <span>Devir <b id="ovSpindle">100%</b></span>
-              <button class="btn tiny" data-ov="spindle:down" aria-label="Devri %10 azalt">−10</button>
-              <button class="btn tiny" data-ov="spindle:reset">100</button>
-              <button class="btn tiny" data-ov="spindle:up" aria-label="Devri %10 artır">+10</button>
-            </div>
-          </div>
-        </section>
 
-        <details class="card fold">
-          <summary><h3>Konsol</h3></summary>
-          <pre id="console" class="console"></pre>
-          <form id="consoleForm" class="btn-row">
-            <input id="consoleInput" placeholder="G-code veya $ komutu" autocomplete="off" />
-            <button class="btn small">Gönder</button>
-          </form>
-        </details>
+          <div class="st-col">
+            <section class="card step machine-ctl" id="zeroCard">
+              <div class="card-head">
+                <h3><i class="num">1</i>Sıfır noktasını ayarla</h3>
+              </div>
+              <p class="zero-at">Başlangıç noktası: <b id="zeroLabel"></b> (<a href="#" id="zeroChange" role="button">değiştir</a>)</p>
+              <p class="hint">Tuvaldeki kırmızı/yeşil eksen işareti bu noktayı gösterir.</p>
+              <ol class="zero-steps">
+                <li>
+                  <span>Ucu malzemede bu noktanın üstüne sürün.</span>
+                  <button id="btnSetXY" class="btn small" disabled>XY sıfırını burada ayarla</button>
+                  <em id="zeroXY" class="zero-flag">Ayarlanmadı</em>
+                </li>
+                <li>
+                  <span>Z'yi yavaşça indirin (0.05 / 0.01 adım). Ucun altına bir kâğıt koyun; kâğıt hafifçe sıkışınca durun.</span>
+                  <button id="btnSetZ" class="btn small" disabled>Z sıfırını burada ayarla</button>
+                  <em id="zeroZ" class="zero-flag">Ayarlanmadı</em>
+                </li>
+                <li>
+                  <span>Kontrol: uç güvenli yükseklikte tasarımın çevresini gezsin.</span>
+                  <button id="btnFrame" class="btn small" disabled>Çerçeveyi gez</button>
+                </li>
+              </ol>
+              <label class="chk"><input type="checkbox" id="paperComp" /> Kâğıt kalınlığını düş (0.1 mm)</label>
+              <details class="more">
+                <summary>Z probu ve yüzey tarama</summary>
+                <p class="hint">Timsah klipsi uca, diğer ucu bakır plakete bağlayın. Probe pini Arduino'da A5.</p>
+                <div class="row2">
+                  <label>Plaka kalınlığı <span class="unit"><input id="probePlate" type="number" value="0" step="0.1" /> mm</span></label>
+                  <label>Prob hızı <span class="unit"><input id="probeFeed" type="number" value="60" step="10" /> mm/dk</span></label>
+                </div>
+                <button id="btnProbe" class="btn small" disabled>Z probla</button>
+                <h4>Yüzey haritası (auto-level)</h4>
+                <div class="row2">
+                  <label>X nokta <input id="alNx" type="number" value="4" min="2" max="20" /></label>
+                  <label>Y nokta <input id="alNy" type="number" value="3" min="2" max="20" /></label>
+                </div>
+                <div class="btn-row">
+                  <button id="btnAutolevel" class="btn small" disabled>Yüzeyi tara</button>
+                  <label class="chk"><input type="checkbox" id="alApply" disabled /> Kesimde uygula</label>
+                </div>
+                <p id="alInfo" class="hint"></p>
+              </details>
+            </section>
+
+            <section class="card step" id="jobsCard">
+              <div class="card-head">
+                <h3><i class="num">2</i>Kes</h3>
+              </div>
+              <p class="hint">Her uç ayrı bir iştir. İşleri sırayla başlatın; kesimden önce kontrol listesi, işler arasında uç değişimi rehberi açılır.</p>
+              <ol id="jobList" class="jobs"></ol>
+              <div id="jobRun" class="job-run" hidden>
+                <div class="progress"><i id="jobBar"></i></div>
+                <p id="jobText" class="hint"></p>
+                <div class="btn-row">
+                  <button id="btnPause" class="btn small hold">Duraklat</button>
+                  <button id="btnResume" class="btn small go">Devam</button>
+                  <button id="btnStop" class="btn small stop">Durdur</button>
+                </div>
+                <div class="ovr">
+                  <span>Besleme <b id="ovFeed">100%</b></span>
+                  <button class="btn tiny" data-ov="feed:down" aria-label="Beslemeyi %10 azalt">−10</button>
+                  <button class="btn tiny" data-ov="feed:reset">100</button>
+                  <button class="btn tiny" data-ov="feed:up" aria-label="Beslemeyi %10 artır">+10</button>
+                  <span>Devir <b id="ovSpindle">100%</b></span>
+                  <button class="btn tiny" data-ov="spindle:down" aria-label="Devri %10 azalt">−10</button>
+                  <button class="btn tiny" data-ov="spindle:reset">100</button>
+                  <button class="btn tiny" data-ov="spindle:up" aria-label="Devri %10 artır">+10</button>
+                </div>
+              </div>
+            </section>
+
+            <details class="card fold">
+              <summary><h3>Makine profili: <b id="mcName"></b></h3></summary>
+              <div class="btn-row">
+                <select id="mcProfile" aria-label="Makine profili"></select>
+                <button id="mcAdd" class="btn small">Farklı kaydet</button>
+                <button id="mcDel" class="btn small danger">Sil</button>
+              </div>
+              <div class="row3">
+                <label>Alan X <span class="unit"><input id="mcX" type="number" step="10" min="10" /> mm</span></label>
+                <label>Alan Y <span class="unit"><input id="mcY" type="number" step="10" min="10" /> mm</span></label>
+                <label>Z stroku <span class="unit"><input id="mcZ" type="number" step="5" min="5" /> mm</span></label>
+              </div>
+              <label>İş sonunda park
+                <select id="mcPark">
+                  <option value="origin">Başlangıç noktasında (X0 Y0)</option>
+                  <option value="back">Malzemenin arkasında (tabla boşalır)</option>
+                </select>
+              </label>
+              <p class="hint">Alan, kesimin makineye sığıp sığmadığını kontrol etmek için kullanılır. Park ayarı yalnızca son işe uygulanır; aradaki işler uç değişimi için X0 Y0'da bekler.</p>
+            </details>
+          </div>
+        </div>
       </div>
     </aside>
   </main>
