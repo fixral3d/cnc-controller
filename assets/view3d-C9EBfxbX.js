@@ -1,4 +1,4 @@
-import{n as e,t}from"./main-tc-VzhqW.js";import{A as n,B as r,C as i,D as a,E as o,H as s,K as c,M as l,P as u,R as d,S as f,_ as p,d as m,g as h,h as g,i as _,k as v,l as y,m as b,n as x,o as S,p as C,q as w,s as T,t as E,u as D,v as O,x as k,z as A}from"./three.module-BwdZO4ge.js";import{n as j,t as M}from"./RoomEnvironment-D4nbeueH.js";var N=`
+import{n as e,t}from"./main-CKvW3O3h.js";import{A as n,B as r,C as i,D as a,E as o,H as s,K as c,M as l,P as u,R as d,S as f,_ as p,d as m,g as h,h as g,i as _,k as v,l as y,m as b,n as x,o as S,p as C,q as w,s as T,t as E,u as D,v as O,x as k,z as A}from"./three.module-BwdZO4ge.js";import{n as j,t as M}from"./RoomEnvironment-D4nbeueH.js";var N=`
 uniform sampler2D depthMap;
 uniform vec2 texel;
 uniform float maxDepth, displace, thick;
