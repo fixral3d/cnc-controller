@@ -1,4 +1,4 @@
-import{a as e}from"./main-BHIKDlhf.js";import{B as t,D as n,E as r,G as i,H as a,M as o,_ as s,n as c,s as l,y as u,z as d}from"./three.module-BwdZO4ge.js";var f=`pcbcarve.assistant.pos`,p=92,m=matchMedia(`(prefers-reduced-motion: reduce)`).matches,h=`
+import{a as e}from"./main-tc-VzhqW.js";import{B as t,D as n,E as r,G as i,H as a,M as o,_ as s,n as c,s as l,y as u,z as d}from"./three.module-BwdZO4ge.js";var f=`pcbcarve.assistant.pos`,p=92,m=matchMedia(`(prefers-reduced-motion: reduce)`).matches,h=`
 uniform float uTime, uAmp, uSquash;
 varying vec3 vN; varying vec3 vPos; varying float vD;
 
