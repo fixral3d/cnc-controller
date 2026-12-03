@@ -45,9 +45,9 @@
     <p>Router Studio is free CNC software that runs in your browser. It designs shapes and text, V-carves and makes inlays, and generates G-code for 3D carving from models (STL, OBJ, 3MF) and photos, cutting and pockets from DXF/SVG drawings and PCB milling from Gerber files; it simulates the job in 3D and streams it to your GRBL machine.</p>
     <p>Enable JavaScript to use it. Connecting a machine requires Chrome or Edge. <a href="guide.html">User guide</a></p>
   </noscript>
-  <script type="module" crossorigin src="/cnc-controller/assets/main-CKvW3O3h.js"></script>
+  <script type="module" crossorigin src="/cnc-controller/assets/main-Bh7rr-qa.js"></script>
   <link rel="modulepreload" crossorigin href="/cnc-controller/assets/rolldown-runtime-WkwZ5CU-.js">
-  <link rel="stylesheet" crossorigin href="/cnc-controller/assets/main-CE_3dsHD.css">
+  <link rel="stylesheet" crossorigin href="/cnc-controller/assets/main-NMx-Hkei.css">
 </head>
 <body>
   <div id="appLoader" role="status" aria-label="Router Studio">
@@ -507,7 +507,7 @@
           </div>
           <div class="st-actions">
             <button id="btnUnlock" class="btn small" disabled>Kilidi aç ($X)</button>
-            <button id="btnHome" class="btn small" disabled>Eve git ($H)</button>
+            <button id="btnHome" class="btn small home-btn" disabled title="Profildeki eksenleri limit switch'lere sürer ve makine konumunu sıfırlar"><svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path d="M3 11l9-7 9 7M6 9.5V20h12V9.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg><span>Eve git</span><small id="homeDirs"></small></button>
             <button id="btnReset" class="btn small danger" disabled>Sıfırla</button>
           </div>
           <p id="serialHint" class="hint"></p>
@@ -540,8 +540,33 @@
               <p class="hint">Klavye: ok tuşları X/Y, Page Up/Down Z.</p>
               <div class="btn-row">
                 <button id="btnGoZero" class="btn small" disabled>XY sıfıra git</button>
-                <button id="btnSpindleOn" class="btn small" disabled>Mil aç</button>
-                <button id="btnSpindleOff" class="btn small" disabled>Mil kapat</button>
+              </div>
+            </section>
+
+            <section class="card machine-ctl tool-card" id="toolCard">
+              <div class="tool-half">
+                <div class="card-head"><h3>Mil motoru</h3><span id="spState" class="tool-state">Kapalı</span></div>
+                <div class="sp-rpm">
+                  <input id="spRpm" type="range" min="0" max="12000" step="100" aria-label="Mil devri" />
+                  <span class="unit"><input id="spRpmN" type="number" min="0" step="500" aria-label="Mil devri" /> dev/dk</span>
+                </div>
+                <div class="btn-row tool-btns">
+                  <button id="btnSpindleOn" class="btn small go" disabled>Mil aç (M3)</button>
+                  <button id="btnSpindleOff" class="btn small stop" disabled>Kapat (M5)</button>
+                </div>
+                <p class="hint">Mil dönerken devri değiştirirseniz yeni değer hemen gönderilir.</p>
+              </div>
+              <div class="tool-half">
+                <div class="card-head"><h3>Z probu</h3><span id="probePin" class="tool-state">Pin açık</span></div>
+                <div class="row3">
+                  <label>Plaka <span class="unit"><input id="probePlate" type="number" value="0" step="0.1" min="0" /> mm</span></label>
+                  <label>Hız <span class="unit"><input id="probeFeed" type="number" value="60" step="10" min="5" /> mm/dk</span></label>
+                  <label>Mesafe <span class="unit"><input id="probeMax" type="number" value="20" step="5" min="1" /> mm</span></label>
+                </div>
+                <div class="btn-row tool-btns">
+                  <button id="btnProbe" class="btn small primary" disabled>Z probla</button>
+                </div>
+                <p class="hint">Klipsi uca takıp plakaya dokundurun: "Pin" ışığı yanmalı. Uç en fazla "Mesafe" kadar iner; Z sıfırı plaka kalınlığı kadar yukarıda ayarlanır.</p>
               </div>
             </section>
 
@@ -563,6 +588,48 @@
           </div>
 
           <div class="st-col">
+            <details class="card fold" id="mcCard">
+              <summary><h3>Makine profili: <b id="mcName"></b></h3><small id="mcHomeSum" class="mc-sum"></small></summary>
+              <div class="btn-row">
+                <select id="mcProfile" aria-label="Makine profili"></select>
+                <button id="mcAdd" class="btn small">Farklı kaydet</button>
+                <button id="mcRename" class="btn small ghost">Adını değiştir</button>
+                <button id="mcDel" class="btn small danger">Sil</button>
+              </div>
+              <div class="row3">
+                <label>Maks. X <span class="unit"><input id="mcX" type="number" step="10" min="10" /> mm</span></label>
+                <label>Maks. Y <span class="unit"><input id="mcY" type="number" step="10" min="10" /> mm</span></label>
+                <label>Maks. Z <span class="unit"><input id="mcZ" type="number" step="5" min="5" /> mm</span></label>
+              </div>
+              <h4>Eve dönüş (homing) ve limit switch'ler</h4>
+              <div class="home-axes">
+                <div class="home-axis"><b>X</b><div class="seg small" data-home="x"><button type="button" data-dir="off">Yok</button><button type="button" data-dir="-">X−</button><button type="button" data-dir="+">X+</button></div><i class="led" id="limX" title="X limit switch"></i></div>
+                <div class="home-axis"><b>Y</b><div class="seg small" data-home="y"><button type="button" data-dir="off">Yok</button><button type="button" data-dir="-">Y−</button><button type="button" data-dir="+">Y+</button></div><i class="led" id="limY" title="Y limit switch"></i></div>
+                <div class="home-axis"><b>Z</b><div class="seg small" data-home="z"><button type="button" data-dir="off">Yok</button><button type="button" data-dir="-">Z−</button><button type="button" data-dir="+">Z+</button></div><i class="led" id="limZ" title="Z limit switch"></i></div>
+              </div>
+              <p class="hint">Her eksenin switch'i hangi uçtaysa o yönü seçin. Switch'e elle bastığınızda yanındaki ışık yanmalı.</p>
+              <div class="row2">
+                <label>Geri çekilme <span class="unit"><input id="mcPulloff" type="number" step="0.5" min="0" /> mm</span></label>
+                <label>Mil maks. devir <span class="unit"><input id="mcSpMax" type="number" step="1000" min="100" /> dev/dk</span></label>
+              </div>
+              <p class="hint">Sert limit ($21) her zaman açıktır: herhangi bir switch'e değdiği an GRBL makineyi anında durdurur. Ayarlar bağlanınca makineye yazılır.</p>
+              <label class="chk"><input type="checkbox" id="mcAutoHome" /> Switch'e değince otomatik eve dön ve konumu yeniden sıfırla</label>
+              <label class="chk"><input type="checkbox" id="mcSoft" /> Yazılımsal limit: maks. alanın dışına çıkma ($20)</label>
+              <label class="chk"><input type="checkbox" id="mcHomeZero" /> Eve döndükten sonra iş sıfırını (G54) da home noktasına al</label>
+              <div class="btn-row">
+                <button id="btnWriteCfg" class="btn small" disabled>Ayarları makineye yaz</button>
+                <button id="btnHome2" class="btn small primary" disabled>Eve git</button>
+              </div>
+              <p id="cfgHint" class="hint"></p>
+              <label>İş sonunda park
+                <select id="mcPark">
+                  <option value="origin">Başlangıç noktasında (X0 Y0)</option>
+                  <option value="back">Malzemenin arkasında (tabla boşalır)</option>
+                </select>
+              </label>
+              <p class="hint">Maks. X/Y/Z, kesimin makineye sığıp sığmadığını kontrol eder ve GRBL'ye $130–$132 olarak yazılır. Park ayarı yalnızca son işe uygulanır; aradaki işler uç değişimi için X0 Y0'da bekler.</p>
+            </details>
+
             <section class="card step machine-ctl" id="zeroCard">
               <div class="card-head">
                 <h3><i class="num">1</i>Sıfır noktasını ayarla</h3>
@@ -578,6 +645,7 @@
                 <li>
                   <span>Z'yi yavaşça indirin (0.05 / 0.01 adım). Ucun altına bir kâğıt koyun; kâğıt hafifçe sıkışınca durun.</span>
                   <button id="btnSetZ" class="btn small" disabled>Z sıfırını burada ayarla</button>
+                  <button id="btnSetZProbe" class="btn small" disabled>veya probla</button>
                   <em id="zeroZ" class="zero-flag">Ayarlanmadı</em>
                 </li>
                 <li>
@@ -587,14 +655,8 @@
               </ol>
               <label class="chk"><input type="checkbox" id="paperComp" /> Kâğıt kalınlığını düş (0.1 mm)</label>
               <details class="more">
-                <summary>Z probu ve yüzey tarama</summary>
-                <p class="hint">Timsah klipsi uca, diğer ucu bakır plakete bağlayın. Probe pini Arduino'da A5.</p>
-                <div class="row2">
-                  <label>Plaka kalınlığı <span class="unit"><input id="probePlate" type="number" value="0" step="0.1" /> mm</span></label>
-                  <label>Prob hızı <span class="unit"><input id="probeFeed" type="number" value="60" step="10" /> mm/dk</span></label>
-                </div>
-                <button id="btnProbe" class="btn small" disabled>Z probla</button>
-                <h4>Yüzey haritası (auto-level)</h4>
+                <summary>Yüzey tarama (auto-level)</summary>
+                <p class="hint">Timsah klipsi uca, diğer ucu bakır plakete bağlayın. Probe pini Arduino'da A5. Prob hızı Z probu kartından alınır.</p>
                 <div class="row2">
                   <label>X nokta <input id="alNx" type="number" value="4" min="2" max="20" /></label>
                   <label>Y nokta <input id="alNy" type="number" value="3" min="2" max="20" /></label>
@@ -633,27 +695,6 @@
                 </div>
               </div>
             </section>
-
-            <details class="card fold">
-              <summary><h3>Makine profili: <b id="mcName"></b></h3></summary>
-              <div class="btn-row">
-                <select id="mcProfile" aria-label="Makine profili"></select>
-                <button id="mcAdd" class="btn small">Farklı kaydet</button>
-                <button id="mcDel" class="btn small danger">Sil</button>
-              </div>
-              <div class="row3">
-                <label>Alan X <span class="unit"><input id="mcX" type="number" step="10" min="10" /> mm</span></label>
-                <label>Alan Y <span class="unit"><input id="mcY" type="number" step="10" min="10" /> mm</span></label>
-                <label>Z stroku <span class="unit"><input id="mcZ" type="number" step="5" min="5" /> mm</span></label>
-              </div>
-              <label>İş sonunda park
-                <select id="mcPark">
-                  <option value="origin">Başlangıç noktasında (X0 Y0)</option>
-                  <option value="back">Malzemenin arkasında (tabla boşalır)</option>
-                </select>
-              </label>
-              <p class="hint">Alan, kesimin makineye sığıp sığmadığını kontrol etmek için kullanılır. Park ayarı yalnızca son işe uygulanır; aradaki işler uç değişimi için X0 Y0'da bekler.</p>
-            </details>
           </div>
         </div>
       </div>
