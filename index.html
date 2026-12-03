@@ -46,7 +46,7 @@
     "inLanguage": "tr",
     "browserRequirements": "Web Serial API (Chrome veya Edge) makine bağlantısı için gereklidir.",
     "offers": { "@type": "Offer", "price": "0", "priceCurrency": "TRY" },
-    "softwareVersion": "2.0.0",
+    "softwareVersion": "2.1.0",
     "image": "https://fixral3d.github.io/cnc-controller/og-image.png",
     "isAccessibleForFree": true,
     "author": { "@type": "Person", "name": "Erdem Erciyas" },
@@ -70,9 +70,13 @@
   <link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700&family=Barlow+Semi+Condensed:wght@500;600;700&display=swap" rel="stylesheet" />
   <style>#appLoader{z-index:9999;color:#dfe4e8;letter-spacing:.02em;background:radial-gradient(#252b31 0%,#1e2328 60%,#171b1f 100%);place-content:center;justify-items:center;gap:18px;font:700 20px/1 Barlow Semi Condensed,Barlow,system-ui,sans-serif;transition:opacity .35s,visibility .35s;display:grid;position:fixed;inset:0}#appLoader.done{opacity:0;visibility:hidden}#appLoader svg{width:180px;height:90px;overflow:visible}#appLoader .ldr-spindle{animation:2s cubic-bezier(.45,0,.55,1) infinite ldr-move}#appLoader .ldr-groove{transform-origin:20px 0;animation:2s cubic-bezier(.45,0,.55,1) infinite ldr-cut}#appLoader .ldr-bit{transform-origin:16px 52px;animation:.12s linear infinite ldr-spin}#appLoader .ldr-chip{fill:#ffb020;opacity:0;animation:.5s ease-out infinite ldr-chip}#appLoader .ldr-chip:nth-child(2){animation-delay:.17s}#appLoader .ldr-chip:nth-child(3){animation-delay:.34s}#appLoader .ldr-bar{background:#2e353c;border-radius:2px;width:140px;height:3px;overflow:hidden}#appLoader .ldr-bar:after{content:"";background:#ffb020;width:40%;height:100%;animation:1.2s ease-in-out infinite ldr-bar;display:block;box-shadow:0 0 8px #ffb020}@keyframes ldr-move{0%{transform:translateY(-6px)}8%{transform:translate(0)}82%{transform:translate(120px)}90%{transform:translate(120px,-6px)}to{transform:translateY(-6px)}}@keyframes ldr-cut{0%,8%{opacity:1;transform:scaleX(0)}82%{opacity:1;transform:scaleX(1)}to{opacity:0;transform:scaleX(1)}}@keyframes ldr-spin{50%{transform:scaleX(.35)}}@keyframes ldr-chip{0%{opacity:1;transform:translate(0)}to{opacity:0;transform:translate(-10px,-12px)}}@keyframes ldr-bar{0%{transform:translate(-100%)}to{transform:translate(250%)}}@media (prefers-reduced-motion:reduce){#appLoader *{animation-duration:0s!important;animation-iteration-count:1!important}}</style>
   <noscript><style>#appLoader{display:none}</style></noscript>
-  <script type="module" crossorigin src="/cnc-controller/assets/main-Bh7rr-qa.js"></script>
+  <script type="module" crossorigin src="/cnc-controller/assets/main-B_jvhBh6.js"></script>
   <link rel="modulepreload" crossorigin href="/cnc-controller/assets/rolldown-runtime-WkwZ5CU-.js">
-  <link rel="stylesheet" crossorigin href="/cnc-controller/assets/main-NMx-Hkei.css">
+  <link rel="modulepreload" crossorigin href="/cnc-controller/assets/i18n-YKoGGoXF.js">
+  <link rel="modulepreload" crossorigin href="/cnc-controller/assets/mesh-BMBS5h8f.js">
+  <link rel="modulepreload" crossorigin href="/cnc-controller/assets/account-nbqj9-9j.js">
+  <link rel="modulepreload" crossorigin href="/cnc-controller/assets/sim-DCF1dHIf.js">
+  <link rel="stylesheet" crossorigin href="/cnc-controller/assets/main-qY0asQHP.css">
 </head>
 <body>
   <div id="appLoader" role="status" aria-label="Router Studio">
@@ -144,6 +148,7 @@
     </div>
     <div class="top-right">
       <select id="langSel" class="lang-sel" aria-label="Dil"></select>
+      <button id="btnAccount" class="btn ghost account-btn" title="Hesap">Giriş yap</button>
       <div class="top-dro" aria-label="Makine konumu">
         <span>X<b id="topX">—</b></span><span>Y<b id="topY">—</b></span><span>Z<b id="topZ">—</b></span>
       </div>
@@ -534,6 +539,10 @@
             <button id="btnUnlock" class="btn small" disabled>Kilidi aç ($X)</button>
             <button id="btnHome" class="btn small home-btn" disabled title="Profildeki eksenleri limit switch'lere sürer ve makine konumunu sıfırlar"><svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path d="M3 11l9-7 9 7M6 9.5V20h12V9.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg><span>Eve git</span><small id="homeDirs"></small></button>
             <button id="btnReset" class="btn small danger" disabled>Sıfırla</button>
+            <div class="menu cards-menu">
+              <button type="button" class="btn small ghost menu-btn" data-menu="cardsMenu" aria-haspopup="menu" aria-expanded="false" title="Kartları göster, gizle veya varsayılan düzene döndür. Kartları üst kenarındaki tutamaktan sürükleyerek yerini değiştirin.">Kartlar <i class="caret"></i></button>
+              <div id="cardsMenu" class="menu-pop" role="menu" hidden></div>
+            </div>
           </div>
           <p id="serialHint" class="hint"></p>
         </section>
@@ -595,7 +604,7 @@
               </div>
             </section>
 
-            <section class="card st-console">
+            <section class="card st-console" id="consoleCard">
               <div class="card-head"><h3>Konsol</h3>
                 <div class="quick">
                   <button class="btn tiny" data-cmd="$$" title="Ayarlar">$$</button>
@@ -725,6 +734,48 @@
       </div>
     </aside>
   </main>
+
+  <dialog id="accountDialog" class="dialog account">
+    <form id="loginForm">
+      <h3>Giriş yap</h3>
+      <label>E-posta <input id="loginEmail" type="email" required autocomplete="email" /></label>
+      <label>Şifre <input id="loginPass" type="password" required autocomplete="current-password" /></label>
+      <p class="hint account-err" id="loginErr"></p>
+      <p class="hint">Giriş yapmadan kullanırsanız ayarlarınız sekmeyi kapattığınızda silinir.</p>
+      <div class="btn-row end">
+        <button type="button" class="btn ghost" data-account="register">Hesap oluştur</button>
+        <button type="button" class="btn ghost" data-account="close">Vazgeç</button>
+        <button class="btn primary">Giriş yap</button>
+      </div>
+    </form>
+    <form id="registerForm" hidden>
+      <h3>Hesap oluştur</h3>
+      <div class="row2">
+        <label>Ad <input id="regFirst" required autocomplete="given-name" /></label>
+        <label>Soyad <input id="regLast" required autocomplete="family-name" /></label>
+      </div>
+      <label>E-posta <input id="regEmail" type="email" required autocomplete="email" /></label>
+      <div class="row2">
+        <label>Şifre <input id="regPass" type="password" required minlength="6" autocomplete="new-password" /></label>
+        <label>Şifre (tekrar) <input id="regPass2" type="password" required minlength="6" autocomplete="new-password" /></label>
+      </div>
+      <p class="hint account-err" id="registerErr"></p>
+      <p class="hint">Proje, makine profilleri, uçlar ve ayarlar hesabınıza kaydedilir; giriş yaptığınız her tarayıcıda sizinle gelir.</p>
+      <div class="btn-row end">
+        <button type="button" class="btn ghost" data-account="login">Zaten hesabım var</button>
+        <button class="btn primary">Kayıt ol</button>
+      </div>
+    </form>
+    <div id="accountInfo" hidden>
+      <h3 id="accountName"></h3>
+      <p class="hint" id="accountEmail"></p>
+      <p class="hint">Proje, makine profilleri, uçlar ve ayarlar hesabınızda saklanıyor.</p>
+      <div class="btn-row end">
+        <button type="button" id="btnLogout" class="btn ghost">Çıkış yap</button>
+        <button type="button" class="btn primary" data-account="close">Kapat</button>
+      </div>
+    </div>
+  </dialog>
 
   <dialog id="bitDialog" class="dialog">
     <form method="dialog">
